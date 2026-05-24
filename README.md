@@ -123,4 +123,4 @@ MIT — free to use, modify, and share.
 
 ---
 
-Made with 🍅 and focus.
+
