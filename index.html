@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍅 Pomodoro — Focus Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-blob blob-4"></div>
+
+    <div class="app-wrapper">
+      <header class="app-header">
+        <div class="logo">
+          <span class="logo-icon">🍅</span>
+          <span class="logo-text">pomodoro</span>
+        </div>
+        <p class="tagline">stay focused, rest well</p>
+      </header>
+
+      <div class="mode-tabs">
+        <button class="tab active" data-mode="pomodoro" data-minutes="25">Pomodoro</button>
+        <button class="tab" data-mode="short" data-minutes="5">Short Break</button>
+        <button class="tab" data-mode="long" data-minutes="15">Long Break</button>
+      </div>
+
+      <div class="timer-card">
+        <div class="timer-ring-wrapper">
+          <svg class="timer-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-bg" cx="120" cy="120" r="104" fill="none" stroke-width="10" />
+            <circle class="ring-progress" id="progressRing" cx="120" cy="120" r="104" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 120 120)" />
+          </svg>
+          <div class="timer-display">
+            <div class="time-text">
+              <span id="minutes">25</span><span class="colon">:</span><span id="seconds">00</span>
+            </div>
+            <div class="mode-label" id="modeLabel">Focus Time</div>
+          </div>
+        </div>
+
+        <p class="status-msg" id="statusMsg">Ready when you are ✨</p>
+
+        <div class="controls">
+          <button class="btn-icon" id="resetBtn" title="Reset">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+            </svg>
+          </button>
+          <button class="btn-main" id="startBtn">
+            <span id="btnLabel">Start</span>
+            <svg id="btnIconPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <svg id="btnIconPause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+          <button class="btn-icon" id="skipBtn" title="Skip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="session-tracker">
+        <p class="tracker-label">Today's sessions</p>
+        <div class="session-dots" id="sessionDots">
+          <span class="dot" id="dot-1"></span>
+          <span class="dot" id="dot-2"></span>
+          <span class="dot" id="dot-3"></span>
+          <span class="dot" id="dot-4"></span>
+        </div>
+        <p class="tracker-count"><span id="sessionCount">0</span> / 4 sessions</p>
+      </div>
+
+      <div class="tip-card" id="tipCard">
+        <span class="tip-icon">💡</span>
+        <p class="tip-text" id="tipText">After 4 pomodoros, take a longer 15–30 min break.</p>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <div class="overlay-icon" id="overlayIcon">🎉</div>
+        <h2 class="overlay-title" id="overlayTitle">Session Complete!</h2>
+        <p class="overlay-msg" id="overlayMsg">Great work! Take a well-deserved break.</p>
+        <button class="btn-main overlay-btn" id="overlayBtn">Continue</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
